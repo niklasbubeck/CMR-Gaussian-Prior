@@ -77,7 +77,7 @@ The steps, in order (details and the exact calls: [docs/reproduce.md](docs/repro
 
 ## Data
 
-The model was developed on UK Biobank cardiac MR under an approved application. UK Biobank data cannot be
+This research has been conducted using the UK Biobank Resource under application number 87802. UK Biobank data cannot be
 redistributed, so nothing derived from individual participants is stored here: no images, no fits, no segmentations,
 no participant identifiers, no split lists, no per-subject results and no trained weights. `assets/results/final`
 contains only statistics aggregated over the 100 test subjects (or the cohort named in each file). Access to the data
@@ -100,5 +100,5 @@ the usual formats), and UK Biobank asks researchers to check a repository with i
 
 ## License
 
-Apache 2.0 (see `LICENSE`). Code taken from other projects keeps its own licence: see
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). CaLID is used from its original source and is not included.
+Apache 2.0 (see `LICENSE`). Code taken from other projects keeps its own licence (the original Gaussian fitting code
+is MIT): see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). CaLID is used from its original source and is not included.
