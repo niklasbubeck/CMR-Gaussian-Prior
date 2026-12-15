@@ -255,3 +255,10 @@ h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); line-height: 1.08; margin: 0; font-w
 .paper-fig picture + picture img { margin-top: 1.2rem; }
 .paper-fig figcaption { font: .9rem/1.55 var(--sans); color: var(--text); margin-top: .7rem; max-width: 120ch; }
 #sparse-table tr.ours td.best { color: var(--accent); }
+
+/* the paper's Figure 1 (before the motivation) */
+.mainfig { margin-bottom: 2.4rem; }
+.mainfig-figure { margin: 0; }
+.mainfig-figure img { display: block; width: 100%; height: auto; background: #FFFFFF; border-radius: 12px; padding: .7rem; box-sizing: border-box; }
+.mainfig-figure figcaption { margin: .8rem auto 0; max-width: 95ch; text-align: center; font: .95rem/1.55 var(--sans); color: var(--text); }
+.mainfig-figure figcaption b { color: var(--ink); }
