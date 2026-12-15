@@ -133,6 +133,79 @@
   <p class="note" id="results-note"></p>
 </section>
 
+<section class="wrap-wide" aria-labelledby="h-sparse">
+  <h2 id="h-sparse">Robust to sparser input</h2>
+  <p class="lead">
+    The same test with fewer slices: every second, third or fourth short-axis slice is given, so the observed slices lie
+    20, 30 or 40&nbsp;mm apart, and the removed slices and the long-axis views are scored. Every method loses quality as
+    the gaps grow; ours loses the least.
+  </p>
+  <div class="sparse-grid">
+    <figure class="tile chart-tile">
+      <svg id="sparse-sax" viewBox="0 0 470 300" role="img" aria-labelledby="sparse-sax-title sparse-sax-desc"></svg>
+      <figcaption id="sparse-sax-title">Withheld short-axis slices <span class="muted">(PSNR in dB, higher is better; hover for the values)</span></figcaption>
+      <p id="sparse-sax-desc" class="sr-only"></p>
+    </figure>
+    <figure class="tile chart-tile">
+      <svg id="sparse-lax" viewBox="0 0 470 300" role="img" aria-labelledby="sparse-lax-title sparse-lax-desc"></svg>
+      <figcaption id="sparse-lax-title">Long-axis views, given to no method <span class="muted">(PSNR in dB)</span></figcaption>
+      <p id="sparse-lax-desc" class="sr-only"></p>
+    </figure>
+  </div>
+  <div class="table-scroll"><table class="results" id="sparse-table"></table></div>
+  <p class="note">UK Biobank test set, 100 subjects; ours, DMCVR and CaLID with 10 sampling steps. PSNR in dB, best per column in
+    blue. CaLID keeps the better LPIPS and FID on the withheld short-axis slices at every sparsity; on the long-axis views our
+    model is ahead on every metric (the paper's appendix has the full table).</p>
+</section>
+
+<section class="wrap-wide" aria-labelledby="h-repr">
+  <h2 id="h-repr">Learned representations</h2>
+  <p class="lead">
+    The model is trained to generate Gaussians, not to learn features. Its transformer features nevertheless encode
+    anatomy and information relevant to clinical measurements. All analyses use the final model, conditioned on all
+    short-axis slices, at the end of sampling.
+  </p>
+
+  <h3>Features follow the anatomy across planes</h3>
+  <figure class="paper-fig">
+    <picture><source srcset="data/paper/features_dark.webp" media="(prefers-color-scheme: dark)"><img src="data/paper/features_light.webp" width="1890" height="1501" loading="lazy" decoding="async"
+      alt="PCA feature maps on three short-axis slices and three long-axis views for DINOv2, ViTa, the Gaussian parameters, our model at layers 4, 8 and 12, and the register tokens"></picture>
+    <figcaption>The first three principal components of each representation as colour, on three short-axis slices and three
+      long-axis views of a validation subject. DINOv2 mainly separates slice positions and views, and ViTa features are
+      largely homogeneous within the body. Our Gaussian tokens are consistent across planes, including long-axis planes
+      the model never sees, and move from coarse spatial organisation (layer&nbsp;4) to tissue boundaries (layer&nbsp;8);
+      in the last layer they are mainly determined by intensity. The register tokens find the heart in short-axis
+      slices but are not consistent across planes.</figcaption>
+  </figure>
+
+  <h3>Attention goes from global to local</h3>
+  <figure class="paper-fig">
+    <picture><source srcset="data/paper/attention_dark.webp" media="(prefers-color-scheme: dark)"><img src="data/paper/attention_light.webp" width="2332" height="563" loading="lazy" decoding="async"
+      alt="Three charts per transformer layer: mean attention distance between Gaussians, share of attention on the same tissue class, and share of the attention to slice tokens that goes to the nearest input slice"></picture>
+    <picture><source srcset="data/paper/attention_queries_dark.webp" media="(prefers-color-scheme: dark)"><img src="data/paper/attention_queries_light.webp" width="2394" height="1261" loading="lazy" decoding="async"
+      alt="For three query Gaussians in the left-ventricular myocardium, the left-ventricular blood pool and the right-ventricular blood pool: the Gaussians that hold half of the attention in five layers, and the attention by distance and by tissue"></picture>
+    <figcaption>Attention of the Gaussian tokens. Top, per layer, over 50 validation subjects: (a) the mean distance of the
+      attention between Gaussians, (b) its share on the same tissue class, (c) the share of the attention to slice tokens
+      that goes to the nearest input slice. Bottom: for three query Gaussians of one subject, the Gaussians that hold
+      half of the attention in five layers. The attention distance falls sharply in the first layers and widens again
+      in the last two, which comes with the Hungarian noise pairing. Attention stays largely within a tissue class,
+      mostly as a consequence of this locality. Tissue labels come from a segmentation and are used for this analysis
+      only; the model has none.</figcaption>
+  </figure>
+
+  <h3>Frozen features predict cardiac measurements</h3>
+  <figure class="paper-fig">
+    <picture><source srcset="data/paper/downstream_dark.webp" media="(prefers-color-scheme: dark)"><img src="data/paper/downstream_light.webp" width="2385" height="1031" loading="lazy" decoding="async"
+      alt="Linear probes on frozen subject features: regression R squared and classification AUC per target for the Gaussian parameter statistics, DINOv2, ViTa and our Gaussian and register tokens"></picture>
+    <figcaption>Linear probes on frozen subject-level features: (a) regression R&sup2;, (b) classification AUC, with identical
+      5-fold splits of 3,182 UK Biobank subjects; targets that need the end-systolic frame, which our model never
+      receives, are left out. Our mean-pooled Gaussian tokens closely match ViTa on end-diastolic cardiac measures and
+      body size, and both clearly outperform DINOv2. The register tokens exceed ViTa on LVEDV and LV mass but are weaker
+      on body size and age. ViTa is better on age, systolic blood pressure and pulse. The statistics of the Gaussian
+      parameters alone reach only 0.47 to 0.53 on cardiac measures.</figcaption>
+  </figure>
+</section>
+
 <section class="wrap-wide" id="cite" aria-labelledby="h-cite">
   <h2 id="h-cite">Citation</h2>
   <div class="bib">

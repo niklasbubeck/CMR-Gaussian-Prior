@@ -6,10 +6,11 @@ const RD = 'data/race_ukbb/';
 const $ = (id) => document.getElementById(id);
 const fmt = (v, d = 2) => (v == null || Number.isNaN(v) ? '–' : Number(v).toFixed(d));
 
-const [meta, sweep, table1] = await Promise.all([
+const [meta, sweep, table1, sparse] = await Promise.all([
   fetch(D + 'meta.json').then((r) => r.json()),
   fetch('data/sweep.json').then((r) => r.json()),
   fetch('data/table1.json').then((r) => r.json()),
+  fetch('data/sparsity.json').then((r) => r.json()),
 ]);
 
 
@@ -289,6 +290,67 @@ function results() {
   $('results-note').textContent = 'UK Biobank test set, 100 subjects, every other short-axis slice withheld; long-axis views are never given. Time per subject on one RTX A6000. Best per column in blue.';
 }
 
+/* ------------------------------------------------------------------- 5. robustness to sparser input: PSNR per level */
+function sparsity() {
+  const NS = 'http://www.w3.org/2000/svg', G = sparse.given;
+  const SHOWN = ['Ours', 'CaLID', 'Meta-learned init.', 'Gaussian fitting', 'Linear interpolation'];
+  const SHORT = { 'Meta-learned init.': 'Meta-learned SIREN', 'Linear interpolation': 'Linear interp.' };
+  function chart(id, key) {
+    const svg = $(id), box = { l: 38, r: 318, t: 18, b: 248 };
+    const el = (tag, attrs, text, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; parent.appendChild(e); return e; };
+    const rows = SHOWN.map((n) => ({ n, v: G.map((g) => sparse[key][g][sparse.methods.indexOf(n)]) })).filter((s) => s.v.every((x) => x != null));
+    const all = rows.flatMap((s) => s.v), y0 = Math.floor(Math.min(...all) - 0.3), y1 = Math.ceil(Math.max(...all) + 0.2);
+    const sx = (i) => box.l + 34 + (i * (box.r - box.l - 68)) / (G.length - 1);
+    const sy = (v) => box.b - ((v - y0) / (y1 - y0)) * (box.b - box.t);
+    for (let v = y0; v <= y1; v += y1 - y0 > 6 ? 2 : 1) { el('line', { x1: box.l, x2: box.r, y1: sy(v), y2: sy(v), class: 'pd-grid' }); el('text', { x: box.l - 7, y: sy(v) + 4, 'text-anchor': 'end', class: 'pd-text' }, v); }
+    el('line', { x1: box.l, x2: box.r, y1: box.b, y2: box.b, class: 'pd-axis' });
+    G.forEach((g, i) => el('text', { x: sx(i), y: box.b + 17, 'text-anchor': 'middle', class: 'pd-text' }, g));
+    el('text', { x: (box.l + box.r) / 2, y: box.b + 36, 'text-anchor': 'middle', class: 'pd-title' }, 'short-axis slice given');
+    const cross = el('line', { y1: box.t, y2: box.b, class: 'sp-cross', visibility: 'hidden' });
+    for (const s of rows.filter((r) => r.n !== 'Ours')) {
+      el('polyline', { points: s.v.map((v, i) => `${sx(i)},${sy(v)}`).join(' '), class: 'sp-other' });
+      s.v.forEach((v, i) => el('circle', { cx: sx(i), cy: sy(v), r: 3.5, class: 'pd-other' }));
+    }
+    const ours = rows.find((r) => r.n === 'Ours');
+    el('polyline', { points: ours.v.map((v, i) => `${sx(i)},${sy(v)}`).join(' '), class: 'pd-line' });
+    ours.v.forEach((v, i) => el('circle', { cx: sx(i), cy: sy(v), r: 4.5, class: 'pd-dot' }));
+    // names at the right end of each line, moved apart only as far as needed to stay readable
+    const ends = rows.map((s) => ({ s, y: sy(s.v.at(-1)) })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+    for (const e of ends) el('text', { x: sx(G.length - 1) + 12, y: e.y + 4, class: e.s.n === 'Ours' ? 'pd-title' : 'pd-text' }, `${SHORT[e.s.n] || e.s.n} ${e.s.v.at(-1).toFixed(2)}`);
+    // one readout per level with every shown method, on hover and on keyboard focus
+    const tip = document.createElementNS(NS, 'g'); tip.setAttribute('class', 'pd-tip'); tip.setAttribute('visibility', 'hidden');
+    const show = (i) => {
+      tip.replaceChildren(); cross.setAttribute('x1', sx(i)); cross.setAttribute('x2', sx(i)); cross.setAttribute('visibility', 'visible');
+      const sorted = [...rows].sort((a, b) => b.v[i] - a.v[i]), w = 168, h = 24 + sorted.length * 15;
+      const x = i === G.length - 1 ? sx(i) - w - 10 : sx(i) + 10, y = box.t + 4;
+      el('rect', { x, y, width: w, height: h, rx: 4 }, null, tip);
+      el('text', { x: x + 9, y: y + 15 }, `${G[i]} slice given`, tip);
+      sorted.forEach((s, k) => { el('text', { x: x + 9, y: y + 32 + k * 15, class: 'v' }, s.v[i].toFixed(2), tip); el('text', { x: x + 50, y: y + 32 + k * 15 }, SHORT[s.n] || s.n, tip); });
+      tip.setAttribute('visibility', 'visible');
+    };
+    const hide = () => { tip.setAttribute('visibility', 'hidden'); cross.setAttribute('visibility', 'hidden'); };
+    const band = (box.r - box.l - 68) / (G.length - 1);
+    G.forEach((g, i) => {
+      const hit = el('rect', { x: sx(i) - band / 2, y: box.t, width: band, height: box.b - box.t, class: 'sp-hit', tabindex: 0, role: 'img',
+        'aria-label': `${g} slice given: ` + rows.map((s) => `${s.n} ${s.v[i].toFixed(2)} dB`).join(', ') });
+      hit.addEventListener('pointerenter', () => show(i)); hit.addEventListener('pointerleave', hide);
+      hit.addEventListener('focus', () => show(i)); hit.addEventListener('blur', hide);
+    });
+    svg.appendChild(tip);
+    $(`${id}-desc`).textContent = rows.map((s) => `${s.n}: ${s.v.map((v) => v.toFixed(2)).join(', ')} dB`).join('. ') + '.';
+  }
+  chart('sparse-sax', 'psnr_withheld');
+  chart('sparse-lax', 'psnr_lax');
+  // the full table: every method, both sets of views
+  const cols = [...G.map((g) => ['psnr_withheld', g]), ...G.map((g) => ['psnr_lax', g])];
+  const best = cols.map(([k, g]) => Math.max(...sparse[k][g].filter((v) => v != null)));
+  $('sparse-table').innerHTML = `<thead><tr class="grp"><th></th><th colspan="${G.length}" scope="colgroup">withheld short-axis slices</th><th colspan="${G.length}" scope="colgroup">long-axis views</th></tr>` +
+    `<tr><th scope="col">Method</th>${cols.map(([, g]) => `<th scope="col">${g}</th>`).join('')}</tr></thead><tbody>` +
+    sparse.methods.map((m, i) => `<tr class="${m === 'Ours' ? 'ours' : ''}"><td>${m}</td>` +
+      cols.map(([k, g], c) => { const v = sparse[k][g][i]; return `<td class="${v === best[c] ? 'best' : ''}">${v == null ? '–' : v.toFixed(2)}</td>`; }).join('') + '</tr>').join('') + '</tbody>';
+}
+
 $('copy-bib').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('bibtex').textContent); $('copy-bib').textContent = 'Copied'; }
   catch { const r = document.createRange(); r.selectNodeContents($('bibtex')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
@@ -298,3 +360,4 @@ $('copy-bib').addEventListener('click', async () => {
 race();
 alphaKnob();
 results();
+sparsity();

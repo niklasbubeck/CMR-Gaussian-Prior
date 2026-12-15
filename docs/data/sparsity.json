@@ -1,0 +1,89 @@
+{
+ "source": "paper, appendix table on input sparsity: UK Biobank test set, 100 subjects; ours, DMCVR and CaLID with 10 sampling steps",
+ "given": [
+  "every 2nd",
+  "every 3rd",
+  "every 4th"
+ ],
+ "methods": [
+  "Linear interpolation",
+  "SIREN",
+  "Gaussian fitting",
+  "Meta-learned init.",
+  "Cohort feature grid",
+  "DMCVR",
+  "CaLID",
+  "HyperDiff",
+  "Ours"
+ ],
+ "psnr_withheld": {
+  "every 2nd": [
+   17.18,
+   17.37,
+   15.67,
+   17.76,
+   17.25,
+   17.67,
+   20.6,
+   12.78,
+   21.88
+  ],
+  "every 3rd": [
+   15.6,
+   15.55,
+   14.03,
+   16.09,
+   15.64,
+   16.19,
+   18.04,
+   12.83,
+   20.93
+  ],
+  "every 4th": [
+   14.67,
+   14.41,
+   13.08,
+   15.29,
+   14.39,
+   15.29,
+   17.04,
+   12.76,
+   20.14
+  ]
+ },
+ "psnr_lax": {
+  "every 2nd": [
+   null,
+   16.13,
+   15.03,
+   16.28,
+   16.24,
+   16.13,
+   16.74,
+   12.85,
+   16.85
+  ],
+  "every 3rd": [
+   null,
+   15.11,
+   13.81,
+   15.44,
+   15.3,
+   15.19,
+   15.89,
+   12.92,
+   16.68
+  ],
+  "every 4th": [
+   null,
+   14.46,
+   13.31,
+   15.09,
+   14.26,
+   14.86,
+   15.71,
+   12.82,
+   16.46
+  ]
+ }
+}
