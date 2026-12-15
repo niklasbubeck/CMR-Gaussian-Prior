@@ -1,0 +1,36 @@
+name: UK Biobank audit
+
+# Scans the full git history with UK Biobank's Git Audit Tool and fails if it flags anything.
+# It runs after a push has reached GitHub, so it is an alarm, not a lock: run the same check before pushing
+# (python .github/scripts/ukb_audit_ci.py <tool>/src).
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check out the audit tool (pinned)
+        uses: actions/checkout@v4
+        with:
+          repository: UK-Biobank/UKB-Git-Audit-Tool
+          ref: 0042bbc84cca14faf231b4e2b4a29798640eb5b7
+          path: .ukb-audit-tool
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install the tool's requirements
+        run: pip install numpy==2.2.0 pandas==2.2.3 regex==2025.9.18 requests==2.32.5 tqdm==4.67.1
+      - name: Audit
+        run: python .github/scripts/ukb_audit_ci.py .ukb-audit-tool/src "https://github.com/${{ github.repository }}"

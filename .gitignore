@@ -48,3 +48,6 @@ ukb_audit_reports/
 .vscode/
 .idea/
 .DS_Store
+
+# Checkout of the audit tool in CI
+.ukb-audit-tool/

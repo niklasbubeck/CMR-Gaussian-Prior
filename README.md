@@ -85,7 +85,10 @@ goes through UK Biobank (https://www.ukbiobank.ac.uk/enable-your-research).
 
 If you extend this repository, keep it that way: data and results stay outside the repository (`.gitignore` excludes
 the usual formats), and UK Biobank asks researchers to check a repository with its
-[Git Audit Tool](https://github.com/UK-Biobank/UKB-Git-Audit-Tool) before every push.
+[Git Audit Tool](https://github.com/UK-Biobank/UKB-Git-Audit-Tool) before every push. A workflow runs the tool on the
+full history at every push and pull request (`.github/workflows/ukb-audit.yml`); the same check runs locally with
+`python .github/scripts/ukb_audit_ci.py <audit tool>/src`, which is the place to catch a problem before it leaves
+your machine.
 
 ## Citation
 
