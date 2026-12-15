@@ -1,0 +1,67 @@
+{
+ "note": "h2_ot sampled with 100 Euler steps WITHOUT its conditioning (no image tokens, zeros in the gradient input channels); the given slices enter only through guidance: from t = 0.8 on every sampling step is followed by K gradient steps of size 2 on the given-slice loss at the clean estimate, rendered with the forward model of the fitter's evaluator. The model was trained with its conditioning always present (cfg_dropout = 0). Scored with the evaluator of the single-subject Gaussian fitter (test subjects, every other slice withheld). Subjects whose guided sample could not be scored at every budget are left out of all of them.",
+ "sampling_steps": 100,
+ "guided_sampling_steps": 20,
+ "step_size": 2.0,
+ "subjects": 100,
+ "subjects_started": 100,
+ "diverged_per_gradient_steps": {
+  "0": 0,
+  "400": 0,
+  "4000": 0,
+  "1000": 0,
+  "10000": 0
+ },
+ "settings": {
+  "0": {
+   "gradient_steps": 0,
+   "psnr": 11.58379,
+   "ssim": 0.31527016,
+   "lpips": 0.33721582,
+   "psnr_la": 11.778108999999999,
+   "ssim_la": 0.56494986,
+   "lpips_la": 0.27286971
+  },
+  "20": {
+   "gradient_steps": 400,
+   "psnr": 21.381561,
+   "ssim": 0.6955970300000002,
+   "lpips": 0.21013613999999997,
+   "psnr_la": 16.759301,
+   "ssim_la": 0.7215671799999999,
+   "lpips_la": 0.22034115999999998
+  },
+  "50": {
+   "gradient_steps": 1000,
+   "psnr": 23.578136,
+   "ssim": 0.7689631099999998,
+   "lpips": 0.18147616999999996,
+   "psnr_la": 16.967565999999998,
+   "ssim_la": 0.7421632100000001,
+   "lpips_la": 0.20262243000000002
+  },
+  "200": {
+   "gradient_steps": 4000,
+   "psnr": 25.908878,
+   "ssim": 0.8343624199999999,
+   "lpips": 0.14489785599999996,
+   "psnr_la": 16.925351,
+   "ssim_la": 0.7531861199999998,
+   "lpips_la": 0.18050795
+  },
+  "500": {
+   "gradient_steps": 10000,
+   "psnr": 27.110609,
+   "ssim": 0.8618955499999998,
+   "lpips": 0.12472110900000001,
+   "psnr_la": 16.795386999999998,
+   "ssim_la": 0.75253902,
+   "lpips_la": 0.17175614000000003
+  }
+ },
+ "whole_path": {
+  "note": "the same budgets spread over all 100 sampling steps (K gradient steps after each)",
+  "subjects": 0,
+  "settings": {}
+ }
+}

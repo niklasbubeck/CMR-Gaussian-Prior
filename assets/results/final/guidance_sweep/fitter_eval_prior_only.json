@@ -1,0 +1,82 @@
+{
+ "note": "h2_ot sampled with 100 Euler steps WITHOUT its conditioning (no image tokens, zeros in the gradient input channels); the given slices enter only through guidance: from t = 0.8 on every sampling step is followed by K gradient steps of size 2 on the given-slice loss at the clean estimate, rendered with the forward model of the fitter's evaluator. The model was trained with its conditioning always present (cfg_dropout = 0). Scored with the evaluator of the single-subject Gaussian fitter (test subjects, every other slice withheld). Subjects whose guided sample could not be scored at every budget are left out of all of them.",
+ "sampling_steps": 100,
+ "guided_sampling_steps": 20,
+ "step_size": 2.0,
+ "subjects": 100,
+ "subjects_started": 100,
+ "diverged_per_gradient_steps": {
+  "0": 0,
+  "400": 0,
+  "4000": 0,
+  "1000": 0,
+  "10000": 0
+ },
+ "settings": {
+  "0": {
+   "gradient_steps": 0,
+   "psnr": 11.605317,
+   "ssim": 0.31395179,
+   "lpips": 0.3370592,
+   "psnr_holdout": 11.573756000000001,
+   "ssim_holdout": 0.31671583999999997,
+   "lpips_holdout": 0.33728133,
+   "psnr_la": 11.779011,
+   "ssim_la": 0.56494451,
+   "lpips_la": 0.27291537999999993
+  },
+  "20": {
+   "gradient_steps": 400,
+   "psnr": 22.670811,
+   "ssim": 0.7415855600000001,
+   "lpips": 0.19332169000000005,
+   "psnr_holdout": 17.249122,
+   "ssim_holdout": 0.5342044,
+   "lpips_holdout": 0.24561768000000003,
+   "psnr_la": 16.083641999999998,
+   "ssim_la": 0.69318577,
+   "lpips_la": 0.23005498999999996
+  },
+  "50": {
+   "gradient_steps": 1000,
+   "psnr": 25.059331,
+   "ssim": 0.81415768,
+   "lpips": 0.16160248999999996,
+   "psnr_holdout": 17.381874,
+   "ssim_holdout": 0.55610202,
+   "lpips_holdout": 0.22869509000000002,
+   "psnr_la": 16.069523,
+   "ssim_la": 0.7032315199999999,
+   "lpips_la": 0.21884057999999995
+  },
+  "200": {
+   "gradient_steps": 4000,
+   "psnr": 27.481625999999995,
+   "ssim": 0.8728868500000001,
+   "lpips": 0.12203770800000001,
+   "psnr_holdout": 17.053911999999997,
+   "ssim_holdout": 0.55740425,
+   "lpips_holdout": 0.21281005,
+   "psnr_la": 15.796280000000001,
+   "ssim_la": 0.7000688900000002,
+   "lpips_la": 0.21105231
+  },
+  "500": {
+   "gradient_steps": 10000,
+   "psnr": 28.730016000000006,
+   "ssim": 0.8972771199999999,
+   "lpips": 0.099908441,
+   "psnr_holdout": 16.722811,
+   "ssim_holdout": 0.54731991,
+   "lpips_holdout": 0.20741337,
+   "psnr_la": 15.594486000000003,
+   "ssim_la": 0.6933916999999999,
+   "lpips_la": 0.20675591999999998
+  }
+ },
+ "whole_path": {
+  "note": "the same budgets spread over all 100 sampling steps (K gradient steps after each)",
+  "subjects": 0,
+  "settings": {}
+ }
+}

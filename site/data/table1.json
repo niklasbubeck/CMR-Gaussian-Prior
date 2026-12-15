@@ -1,0 +1,86 @@
+{
+ "source": "paper Table 1: UK Biobank test set, 100 subjects, every other SAX slice given",
+ "rows": [
+  {
+   "method": "Linear interpolation",
+   "psnr": "17.18",
+   "ssim": "0.531",
+   "lpips": "0.140",
+   "fid": "41.3",
+   "la_psnr": null,
+   "time": "< 0.01 s"
+  },
+  {
+   "method": "SIREN",
+   "psnr": "17.37",
+   "ssim": "0.474",
+   "lpips": "0.202",
+   "fid": "103.5",
+   "la_psnr": "16.13",
+   "time": "39 s"
+  },
+  {
+   "method": "Gaussian fitting",
+   "psnr": "15.67",
+   "ssim": "0.514",
+   "lpips": "0.181",
+   "fid": "92.1",
+   "la_psnr": "15.03",
+   "time": "17 s"
+  },
+  {
+   "method": "Meta-learned init.",
+   "psnr": "17.76",
+   "ssim": "0.508",
+   "lpips": "0.166",
+   "fid": "95.6",
+   "la_psnr": "16.28",
+   "time": "39 s"
+  },
+  {
+   "method": "Cohort feature grid",
+   "psnr": "17.25",
+   "ssim": "0.500",
+   "lpips": "0.245",
+   "fid": "104.6",
+   "la_psnr": "16.24",
+   "time": "44 s"
+  },
+  {
+   "method": "DMCVR",
+   "psnr": "17.67",
+   "ssim": "0.550",
+   "lpips": "0.196",
+   "fid": "79.5",
+   "la_psnr": "16.13",
+   "time": "0.77 s"
+  },
+  {
+   "method": "CaLID",
+   "psnr": "20.60",
+   "ssim": "0.738",
+   "lpips": "0.096",
+   "fid": "36.5",
+   "la_psnr": "16.74",
+   "time": "0.74 s"
+  },
+  {
+   "method": "HyperDiff",
+   "psnr": "12.78",
+   "ssim": "0.348",
+   "lpips": "0.259",
+   "fid": "61.3",
+   "la_psnr": "12.85",
+   "time": "0.39 s"
+  },
+  {
+   "method": "Ours",
+   "psnr": "21.88",
+   "ssim": "0.751",
+   "lpips": "0.128",
+   "fid": "61.7",
+   "la_psnr": "16.85",
+   "time": "0.27 s"
+  }
+ ]
+}

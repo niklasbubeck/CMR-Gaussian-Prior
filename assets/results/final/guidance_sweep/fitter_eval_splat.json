@@ -1,0 +1,70 @@
+{
+ "note": "h2_ot sampled with 100 Euler steps; from t = 0.8 on every sampling step is followed by K gradient steps of size 2 on the conditioning-slice loss at the clean estimate (guidance_sweep_clean.py inner<K>_late). Guidance and the gradient channels render with the forward model of the fitter's evaluator (every Gaussian splatted onto the plane). Scored with the evaluator of the single-subject Gaussian fitter, as the post-hoc fits (test subjects, every other slice withheld)",
+ "guidance_forward_model": "splat",
+ "sampling_steps": 100,
+ "guided_sampling_steps": 20,
+ "step_size": 2.0,
+ "subjects": 100,
+ "settings": {
+  "0": {
+   "gradient_steps": 0,
+   "psnr": 25.674306999999995,
+   "ssim": 0.8592603500000001,
+   "lpips": 0.09964268599999998,
+   "psnr_holdout": 21.076894000000003,
+   "ssim_holdout": 0.7207508100000001,
+   "lpips_holdout": 0.14395996,
+   "psnr_la": 16.830821999999998,
+   "ssim_la": 0.7419834100000001,
+   "lpips_la": 0.17261477999999997
+  },
+  "20": {
+   "gradient_steps": 400,
+   "psnr": 29.406665000000004,
+   "ssim": 0.9016993200000002,
+   "lpips": 0.083554892,
+   "psnr_holdout": 21.084231,
+   "ssim_holdout": 0.7207073100000001,
+   "lpips_holdout": 0.14107683,
+   "psnr_la": 16.739845,
+   "ssim_la": 0.7480849500000001,
+   "lpips_la": 0.16832713
+  },
+  "50": {
+   "gradient_steps": 1000,
+   "psnr": 29.901652000000002,
+   "ssim": 0.9096272400000003,
+   "lpips": 0.080051034,
+   "psnr_holdout": 20.947909,
+   "ssim_holdout": 0.7178084299999999,
+   "lpips_holdout": 0.14083864,
+   "psnr_la": 16.694055000000002,
+   "ssim_la": 0.7472054100000003,
+   "lpips_la": 0.16750482000000003
+  },
+  "200": {
+   "gradient_steps": 4000,
+   "psnr": 30.655146999999996,
+   "ssim": 0.9214555,
+   "lpips": 0.07266613000000001,
+   "psnr_holdout": 20.605953,
+   "ssim_holdout": 0.7090510800000002,
+   "lpips_holdout": 0.14038154,
+   "psnr_la": 16.565911,
+   "ssim_la": 0.7434818200000001,
+   "lpips_la": 0.16681745999999997
+  },
+  "500": {
+   "gradient_steps": 10000,
+   "psnr": 31.138949999999994,
+   "ssim": 0.92871102,
+   "lpips": 0.066681925,
+   "psnr_holdout": 20.160867,
+   "ssim_holdout": 0.6967734800000001,
+   "lpips_holdout": 0.14133695,
+   "psnr_la": 16.443359,
+   "ssim_la": 0.7384322600000001,
+   "lpips_la": 0.16789927999999998
+  }
+ }
+}

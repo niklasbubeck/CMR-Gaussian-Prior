@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>From Fitting to Sampling</title>
+<meta name="description" content="A conditional flow-matching prior that generates 3D Gaussian representations of the heart from sparse cardiac MR slices, and lets you choose between posterior sample and posterior mean.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead wrap">
+  <p class="venue">MIDL 2027 &middot; under review</p>
+  <h1>From Fitting to Sampling</h1>
+  <p class="subtitle">Fast and Controllable Generative Gaussian Representations for Sparse Cardiac MRI</p>
+  <p class="authors">
+    <span>Niklas Bubeck<sup>*1,2,3</sup></span>
+    <span>Nil Stolt-Ansó<sup>*1,2,3</sup></span>
+    <span>Daniel Rueckert<sup>1,2,3,4</sup></span>
+  </p>
+  <p class="affil">
+    <span><sup>1</sup>Chair for AI in Healthcare and Medicine, Technical University of Munich</span>
+    <span><sup>2</sup>TUM University Hospital</span> <span><sup>3</sup>Munich Center for Machine Learning</span>
+    <span><sup>4</sup>Imperial College London</span> <span><sup>*</sup>equal contribution</span>
+  </p>
+  <nav class="links" aria-label="Paper links">
+    <a class="btn" href="https://arxiv.org/pdf/2612.22206">Paper (PDF)</a>
+    <a class="btn" href="https://arxiv.org/abs/2612.22206">arXiv</a>
+    <a class="btn" href="https://github.com/niklasbubeck/CMR-Gaussian-Prior">Code</a>
+    <a class="btn ghost" href="#cite">BibTeX</a>
+  </nav>
+</header>
+
+<section class="abstract wrap-wide" aria-labelledby="h-abs">
+  <h2 id="h-abs" class="race-title">Abstract</h2>
+  <p>
+    Routine cardiac magnetic resonance (CMR) imaging acquires thick two-dimensional slices separated by large gaps.
+    This leaves the anatomy between imaging planes unobserved, making volumetric reconstruction ill-posed.
+    Continuous representations offer acquisition-aware reconstruction, but conventional implicit and explicit methods
+    require subject-specific optimization and rely on their inductive biases to interpolate missing anatomy. We propose
+    to amortize this inverse problem across a population by learning a conditional flow-matching model that generates
+    continuous anisotropic 3D Gaussian representations directly from sparse CMR slices. With alternating short-axis
+    slices withheld, our method generates a compact continuous representation in 0.27&nbsp;s, approximately
+    63&times; faster than per-subject Gaussian fitting and 144&times; faster than SIREN, while improving withheld-slice
+    PSNR by 1.28&nbsp;dB over the strongest baseline. The advantage increases with input sparsity. By varying the
+    training-time balance between parameter-space flow matching and image-space photometric supervision, we investigate
+    the resulting trade-off between distortion, perceptual quality, and predictive variability. Our findings
+    distinguish the role of photometric supervision in improving conditioning from its role in contracting sample
+    variability, motivating a perception-distortion interpretation.
+  </p>
+</section>
+
+<section class="motiv wrap-wide" aria-labelledby="h-motiv">
+  <h2 id="h-motiv" class="motiv-title">Motivation</h2>
+  <div class="table-scroll"><table class="motiv-table">
+    <thead><tr><th scope="col">Method</th><th scope="col">No per-subject optimisation</th><th scope="col">Learns from other hearts</th><th scope="col">Gaps filled from anatomy</th><th scope="col">Continuous: any slice or view</th><th scope="col">Time per subject</th><th scope="col">Sample or mean, on a knob</th></tr></thead>
+    <tbody><tr class=""><th scope="row"><small>Implicit</small><b>Per-subject neural fields</b><span class="ex">SIREN, NISF, meta-learned init.</span></th><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">optimised anew for every subject</span></td><td class="part"><span class="sym" aria-label="partly">(&#10003;)</span><span class="why">only the initialisation, if meta-learned</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">smoothness bias of the network</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">a function of position</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">tens of seconds</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">one fit, no samples</span></td></tr><tr class=""><th scope="row"><small>Explicit</small><b>Per-subject Gaussian fitting</b><span class="ex">3D Gaussians with a slice profile</span></th><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">optimised for every subject</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">nothing beyond this subject</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">nothing to go on between slices</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">compact, fast to render</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">seconds</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">one fit, no samples</span></td></tr><tr class=""><th scope="row"><small>Densification</small><b>Generative slice interpolation</b><span class="ex">CaLID, DMCVR</span></th><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">a trained generator</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">trained on a population</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">generated in-between slices</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">a denser stack on a fixed grid; other views resampled</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">doubles with every finer level</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">no control</span></td></tr><tr class="ours"><th scope="row"><small>Generative</small><b>Ours: sampling a representation</b><span class="ex">Flow matching over 3D Gaussians</span></th><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">one forward pass of a sampler</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">a prior over 3D hearts</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">sampled from the prior</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">3D Gaussians</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">a fraction of a second</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">rendering-loss weight &alpha;</span></td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="race wrap-wide" aria-labelledby="h-race">
+  <h2 id="h-race" class="race-title">Fitting takes seconds. Sampling takes a blink.</h2>
+  <div class="race-rows" id="race-rows"></div>
+  <div class="race-controls">
+    <button class="btn play" id="race-play" type="button">&#9654; Start</button>
+    <label class="slider race-time"><span>time <output id="race-t">0.00</output> s on one RTX A6000</span>
+      <input type="range" id="race-scrub" min="0" max="20" step="0.01" value="0">
+      <span class="marks" id="race-marks" aria-hidden="true"></span></label>
+    <div class="seg" role="radiogroup" aria-label="Speed" id="race-speed">
+      <button type="button" role="radio" aria-checked="true" data-v="1">real time</button>
+      <button type="button" role="radio" aria-checked="false" data-v="0.1">10&times; slower</button></div>
+  </div>
+  <p class="race-note">Gaussian fitting reproduces the seen slices but leaves interpolation artefacts between them, which the
+    meta-learned SIREN mitigates only slightly. CaLID generates faithful short-axis slices but cannot extrapolate beyond the
+    acquired stack, so its long-axis views stay incomplete. Ours completes the anatomy between and beyond the slices,
+    including the long-axis views it never sees, in a quarter of a second.</p>
+</section>
+
+<section class="hero wrap-wide" aria-labelledby="h-hero">
+  <h2 id="h-hero" class="race-title">From noise to the Gaussians of the heart</h2>
+  <div class="video-frame">
+    <video id="sampling-video" src="data/ukbb/sampling.mp4" poster="data/ukbb/sampling.jpg" autoplay muted loop playsinline
+      preload="auto" aria-label="Video: the Gaussians of the heart along the sampling path, coloured by tissue, next to their renders on a withheld short-axis slice and the three long-axis views, then one turn around the result"></video>
+  </div>
+  <p class="race-note">One sampling path of ten flow-matching steps. Left: the Gaussians whose final centre lies in the LV
+    blood pool, the myocardium or the RV blood pool, coloured by that tissue over the whole path (the model has no labels);
+    then one turn around the result. Right: all 1,024 Gaussians rendered on a withheld short-axis slice and on the 2CH, 3CH and 4CH views, none of
+    them given to the model.</p>
+</section>
+
+<section class="wrap-wide" aria-labelledby="h-alpha">
+  <h2 id="h-alpha">Posterior sample or mean?</h2>
+  <p class="lead">
+    A withheld slice has many plausible completions. With a small rendering-loss weight the model draws from them; with a
+    large one its samples contract towards their mean: less variance, lower error, blurrier detail. Move the knob and draw
+    new samples.
+  </p>
+  <div class="alpha-ui">
+    <label class="slider wide">
+      <span>rendering-loss weight <i>&alpha;</i> = <output id="alpha-out">150</output></span>
+      <input type="range" id="alpha" min="0" max="8" step="1" value="6" list="alpha-ticks">
+      <span class="ticks nine" aria-hidden="true" id="alpha-ticks-labels"></span>
+    </label>
+    <button class="btn" id="resample" type="button">&#8635; Draw another sample</button>
+  </div>
+  <div class="alpha-grid">
+    <figure class="tile">
+      <img id="a-gt" alt="Acquired withheld slice" width="282" height="282">
+      <figcaption>Acquired <span class="muted">(withheld from the model)</span></figcaption>
+    </figure>
+    <figure class="tile">
+      <img id="a-sample" alt="Generated sample of the withheld slice" width="282" height="282">
+      <figcaption>Sample <output id="a-idx">1</output> of 8 <span class="metric" id="a-metric"></span></figcaption>
+    </figure>
+    <figure class="tile">
+      <img id="a-std" alt="Standard deviation between eight samples" width="282" height="282">
+      <figcaption>Std between 8 samples <span class="metric" id="a-std-metric"></span>
+        <span class="cbar" aria-hidden="true"><i></i><b>0</b><b>0.12</b></span></figcaption>
+    </figure>
+    <figure class="tile chart-tile">
+      <svg id="pd" viewBox="0 0 360 300" role="img" aria-labelledby="pd-title pd-desc"></svg>
+      <figcaption id="pd-title">Perception against distortion <span class="muted">(UK Biobank test set, 100 subjects; lower is better on both axes; grey: other methods, hover for names)</span></figcaption>
+      <p id="pd-desc" class="sr-only">Mean LPIPS against mean squared error per voxel of one sample on the withheld slices, for nine values of alpha and six other methods.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap-wide" aria-labelledby="h-num">
+  <h2 id="h-num">Numbers</h2>
+  <div class="table-scroll"><table class="results" id="results"></table></div>
+  <p class="note" id="results-note"></p>
+</section>
+
+<section class="wrap-wide" id="cite" aria-labelledby="h-cite">
+  <h2 id="h-cite">Citation</h2>
+  <div class="bib">
+    <pre id="bibtex">@inproceedings{bubeck2027fitting,
+  title     = {From Fitting to Sampling: Fast and Controllable Generative
+               Gaussian Representations for Sparse Cardiac MRI},
+  author    = {Bubeck, Niklas and Stolt-Ans{\'o}, Nil and Rueckert, Daniel},
+  booktitle = {Medical Imaging with Deep Learning (MIDL), under review},
+  year      = {2027}
+}</pre>
+    <button class="btn small" id="copy-bib" type="button">Copy</button>
+  </div>
+  <p class="credits">
+    This research has been conducted using the UK Biobank Resource under application number
+    <span class="todo">[number]</span>; the example exam on this page is one UK Biobank participant from our test split.
+  </p>
+</section>
+
+<footer class="wrap-wide foot">
+  <p>Chair for AI in Healthcare and Medicine &middot; Technical University of Munich</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

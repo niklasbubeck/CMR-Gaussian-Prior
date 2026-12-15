@@ -1,0 +1,121 @@
+{
+ "source": "UK Biobank test set, 100 subjects, every other SAX slice given (paper Fig. 4); MSE per voxel x 1e-3 of one sample on the withheld slices",
+ "sigma2": 4.96,
+ "best_perception": 0.076,
+ "sweep": [
+  {
+   "alpha": "0",
+   "lpips": 0.1543,
+   "psnr": 17.56,
+   "fid": 90.1,
+   "mse": 18.12,
+   "var": 10.53,
+   "rest": 7.59
+  },
+  {
+   "alpha": "5",
+   "lpips": 0.13,
+   "psnr": 19.41,
+   "fid": 77.5,
+   "mse": 11.82,
+   "var": 5.38,
+   "rest": 6.45
+  },
+  {
+   "alpha": "12.5",
+   "lpips": 0.1266,
+   "psnr": 19.9,
+   "fid": 72.5,
+   "mse": 10.49,
+   "var": 4.37,
+   "rest": 6.12
+  },
+  {
+   "alpha": "25",
+   "lpips": 0.1261,
+   "psnr": 20.46,
+   "fid": 69.1,
+   "mse": 9.35,
+   "var": 3.59,
+   "rest": 5.76
+  },
+  {
+   "alpha": "50",
+   "lpips": 0.1277,
+   "psnr": 20.96,
+   "fid": 66.0,
+   "mse": 8.36,
+   "var": 2.96,
+   "rest": 5.39
+  },
+  {
+   "alpha": "75",
+   "lpips": 0.1322,
+   "psnr": 21.1,
+   "fid": 64.8,
+   "mse": 8.08,
+   "var": 2.7,
+   "rest": 5.38
+  },
+  {
+   "alpha": "150",
+   "lpips": 0.1397,
+   "psnr": 21.39,
+   "fid": 65.6,
+   "mse": 7.56,
+   "var": 2.27,
+   "rest": 5.3
+  },
+  {
+   "alpha": "250",
+   "lpips": 0.1512,
+   "psnr": 21.36,
+   "fid": 68.5,
+   "mse": 7.59,
+   "var": 2.1,
+   "rest": 5.49
+  },
+  {
+   "alpha": "500",
+   "lpips": 0.1616,
+   "psnr": 21.45,
+   "fid": 71.9,
+   "mse": 7.43,
+   "var": 1.88,
+   "rest": 5.55
+  }
+ ],
+ "others": [
+  {
+   "name": "Linear interpolation",
+   "lpips": 0.14,
+   "mse": 19.58
+  },
+  {
+   "name": "SIREN",
+   "lpips": 0.202,
+   "mse": 18.69
+  },
+  {
+   "name": "Gaussian fitting",
+   "lpips": 0.181,
+   "mse": 27.52
+  },
+  {
+   "name": "Meta-learned init.",
+   "lpips": 0.166,
+   "mse": 17.11
+  },
+  {
+   "name": "Cohort feature grid",
+   "lpips": 0.245,
+   "mse": 19.14
+  },
+  {
+   "name": "HyperDiff",
+   "lpips": 0.259,
+   "mse": 54.81
+  }
+ ],
+ "note": "alpha 250 / 500 trained for 110k / 112k steps, the others 131k (150: 130k)"
+}

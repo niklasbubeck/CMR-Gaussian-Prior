@@ -1,0 +1,126 @@
+{
+ "note": "Test split, 100 subjects, every other slice given. steps: DDIM steps of the inversion of the given slices and of the sampling (the same number for both, as in the methods). 0 steps: the noise the sampler starts from, read out as an image (DMCVR: standard Gaussian noise in image space, channel mean; CaLID: standard Gaussian latents through its VAE decoder). seconds: median over subjects for the withheld slices, RTX A6000 with nothing else on it.",
+ "dmcvr": {
+  "0": {
+   "n": 100,
+   "seconds": 0.0001900195,
+   "psnr_holdout": 6.1009524,
+   "ssim_holdout": 0.132829953,
+   "lpips_holdout": 0.9141838900000002
+  },
+  "1": {
+   "n": 100,
+   "seconds": 0.0882734,
+   "psnr_holdout": 6.7310326,
+   "ssim_holdout": 0.14909912,
+   "lpips_holdout": 0.82801547
+  },
+  "2": {
+   "n": 100,
+   "seconds": 0.162856,
+   "psnr_holdout": 6.995707000000001,
+   "ssim_holdout": 0.18385595,
+   "lpips_holdout": 0.60145967
+  },
+  "3": {
+   "n": 100,
+   "seconds": 0.23802600000000002,
+   "psnr_holdout": 12.716669,
+   "ssim_holdout": 0.34694083,
+   "lpips_holdout": 0.37652121
+  },
+  "5": {
+   "n": 100,
+   "seconds": 0.3884745,
+   "psnr_holdout": 17.67909,
+   "ssim_holdout": 0.53274252,
+   "lpips_holdout": 0.21747449999999996
+  },
+  "10": {
+   "n": 100,
+   "seconds": 0.7769444999999999,
+   "psnr_holdout": 17.674548,
+   "ssim_holdout": 0.5499380700000001,
+   "lpips_holdout": 0.19637193000000003
+  },
+  "25": {
+   "n": 100,
+   "seconds": 1.8943850000000002,
+   "psnr_holdout": 17.669876999999996,
+   "ssim_holdout": 0.59195252,
+   "lpips_holdout": 0.132344942
+  },
+  "50": {
+   "n": 100,
+   "seconds": 3.7711249999999996,
+   "psnr_holdout": 17.539060999999997,
+   "ssim_holdout": 0.60317666,
+   "lpips_holdout": 0.1446463
+  },
+  "100": {
+   "n": 100,
+   "seconds": 7.55482,
+   "psnr_holdout": 17.403509,
+   "ssim_holdout": 0.59645119,
+   "lpips_holdout": 0.13905723000000003
+  }
+ },
+ "calid": {
+  "0": {
+   "n": 100,
+   "seconds": 0.0,
+   "psnr_holdout": 10.586090200000003,
+   "ssim_holdout": 0.19147648000000003,
+   "lpips_holdout": 0.36632634
+  },
+  "2": {
+   "n": 100,
+   "seconds": 0.19716850000000002,
+   "psnr_holdout": 13.278256,
+   "ssim_holdout": 0.42893642,
+   "lpips_holdout": 0.21233398999999997
+  },
+  "3": {
+   "n": 100,
+   "seconds": 0.2663035,
+   "psnr_holdout": 20.524694,
+   "ssim_holdout": 0.74337062,
+   "lpips_holdout": 0.11364868200000001
+  },
+  "5": {
+   "n": 100,
+   "seconds": 0.406627,
+   "psnr_holdout": 20.686953000000003,
+   "ssim_holdout": 0.7426263700000001,
+   "lpips_holdout": 0.10435999300000001
+  },
+  "10": {
+   "n": 100,
+   "seconds": 0.766301,
+   "psnr_holdout": 20.601068,
+   "ssim_holdout": 0.7377291100000001,
+   "lpips_holdout": 0.09650202999999997
+  },
+  "25": {
+   "n": 100,
+   "seconds": 1.815145,
+   "psnr_holdout": 20.466484,
+   "ssim_holdout": 0.7324004,
+   "lpips_holdout": 0.091740338
+  },
+  "50": {
+   "n": 100,
+   "seconds": 3.547075,
+   "psnr_holdout": 20.372374,
+   "ssim_holdout": 0.72913218,
+   "lpips_holdout": 0.09020298199999999
+  },
+  "100": {
+   "n": 100,
+   "seconds": 6.98257,
+   "psnr_holdout": 20.294031,
+   "ssim_holdout": 0.7268530600000002,
+   "lpips_holdout": 0.089291485
+  }
+ }
+}

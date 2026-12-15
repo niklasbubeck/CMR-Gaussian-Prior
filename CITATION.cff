@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "From Fitting to Sampling: Fast and Controllable Generative Gaussian Representations for Sparse Cardiac MRI"
+type: software
+authors:
+  - family-names: Bubeck
+    given-names: Niklas
+  - family-names: Stolt-Ansó
+    given-names: Nil
+  - family-names: Rueckert
+    given-names: Daniel
+license: Apache-2.0
+repository-code: "https://github.com/niklasbubeck/CMR-Gaussian-Prior"
+preferred-citation:
+  type: article
+  title: "From Fitting to Sampling: Fast and Controllable Generative Gaussian Representations for Sparse Cardiac MRI"
+  authors:
+    - family-names: Bubeck
+      given-names: Niklas
+    - family-names: Stolt-Ansó
+      given-names: Nil
+    - family-names: Rueckert
+      given-names: Daniel
+  journal: "arXiv preprint arXiv:2612.22206"
+  year: 2026
+  url: "https://arxiv.org/abs/2612.22206"

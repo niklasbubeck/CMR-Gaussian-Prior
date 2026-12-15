@@ -1,0 +1,17 @@
+{
+ "gpu": "NVIDIA RTX A6000",
+ "subjects": 100,
+ "note": "median wall time per subject: conditioning tokens + Euler sampling + de-standardisation (sample_prior); every other slice given; GPU otherwise idle",
+ "model": "h2_ot@436000",
+ "split": "test",
+ "time_s": {
+  "1": 0.03112208843231201,
+  "2": 0.05696606636047363,
+  "3": 0.08272814750671387,
+  "5": 0.13475453853607178,
+  "10": 0.26505494117736816,
+  "25": 0.6549009084701538,
+  "50": 1.304682731628418,
+  "100": 2.606873035430908
+ }
+}

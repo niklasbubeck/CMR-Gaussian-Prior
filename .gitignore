@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Local configuration (machine paths)
+configs/paths.env
+
+# UK Biobank: data, participant lists, results and checkpoints never go into this repository
+/data/
+/runs/
+/wandb/
+slurm_logs/
+slurm-*.out
+*_subjects.txt
+*.pt
+*.pth
+*.ckpt
+*.lmdb
+*.lmdb-lock
+*.npz
+*.npy
+*.nii
+*.nii.gz
+*.dcm
+*.ply
+*.obj
+*.h5
+*.zip
+*.mp4
+*.gif
+!site/data/**/*.mp4
+
+# Tabular output can hold per-participant rows: ignored unless listed here
+*.csv
+*.tsv
+!configs/experiment_runs.csv
+!assets/results/final/**/*.csv
+!gaussgen/gaussian_splatting_chol/docs/*.csv
+
+# Reports of UK Biobank's Git Audit Tool (they list every match and must stay local)
+ukb_audit_reports/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

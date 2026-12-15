@@ -1,0 +1,55 @@
+{
+ "note": "h2_ot sampled with 100 Euler steps; from t = 0.8 on every sampling step is followed by K gradient steps of size 2 on the conditioning-slice loss at the clean estimate (guidance_sweep_clean.py inner<K>_late). Guidance and the gradient channels render with the forward model of the fitter's evaluator (every Gaussian splatted onto the plane). Scored with the evaluator of the single-subject Gaussian fitter, as the post-hoc fits (test subjects, every other slice withheld)",
+ "guidance_forward_model": "splat",
+ "sampling_steps": 100,
+ "guided_sampling_steps": 20,
+ "step_size": 2.0,
+ "subjects": 100,
+ "settings": {
+  "0": {
+   "gradient_steps": 0,
+   "psnr": 24.730123999999996,
+   "ssim": 0.8420182500000002,
+   "lpips": 0.10044699399999998,
+   "psnr_la": 16.833718,
+   "ssim_la": 0.7443658099999999,
+   "lpips_la": 0.16838987
+  },
+  "20": {
+   "gradient_steps": 400,
+   "psnr": 28.346231999999997,
+   "ssim": 0.8839138799999999,
+   "lpips": 0.08348687799999999,
+   "psnr_la": 16.909902,
+   "ssim_la": 0.7593574200000001,
+   "lpips_la": 0.15759351
+  },
+  "50": {
+   "gradient_steps": 1000,
+   "psnr": 28.857686999999995,
+   "ssim": 0.8921532499999999,
+   "lpips": 0.081825829,
+   "psnr_la": 16.890833999999998,
+   "ssim_la": 0.7606234,
+   "lpips_la": 0.15690290999999998
+  },
+  "200": {
+   "gradient_steps": 4000,
+   "psnr": 29.565734,
+   "ssim": 0.9038267900000001,
+   "lpips": 0.07880036600000001,
+   "psnr_la": 16.842695000000003,
+   "ssim_la": 0.7606028499999999,
+   "lpips_la": 0.15680004999999997
+  },
+  "500": {
+   "gradient_steps": 10000,
+   "psnr": 29.996242000000006,
+   "ssim": 0.91063867,
+   "lpips": 0.075967192,
+   "psnr_la": 16.785335,
+   "ssim_la": 0.75879826,
+   "lpips_la": 0.15700543
+  }
+ }
+}

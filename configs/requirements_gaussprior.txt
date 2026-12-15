@@ -1,0 +1,37 @@
+# The `gaussprior` environment of this repository (gaussgen/ incl. gaussian_splatting_chol, implicit_baselines/), on
+# the cluster (Ubuntu 24.04, NVIDIA A100 / A40 / H100 / RTX A6000 / 8000 / 6000 / 3090 / 5000 nodes):
+#   conda create -n gaussprior python=3.11 -y && conda activate gaussprior
+#   pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+#   pip install -r configs/requirements_gaussprior.txt
+# (CUDA 12.8 wheels: driver >= 570; torch ships its own CUDA runtime and triton, no CUDA toolkit needed.) The exact
+# versions of the installed environment are in configs/requirements_gaussprior.lock.txt.
+
+# core (pyproject.toml)
+numpy>=2.0,<3
+scipy>=1.11
+nibabel>=5.0
+lmdb>=1.4
+matplotlib>=3.8
+lpips>=0.1.4
+scikit-image>=0.22
+scikit-learn>=1.3
+imageio>=2.30
+wandb>=0.16
+tqdm
+pillow
+
+# implicit_baselines/: tables, FID / KID, cine videos
+pandas>=2.0
+pytorch-fid>=0.3
+imageio-ffmpeg>=0.5
+
+# gaussgen/gaussian_splatting_chol (original_gaussian_fitting_code): GPU kNN (StandardGpuResources, GpuIndexIVFFlat,
+# faiss.contrib.torch_utils), torch_geometric.data.Data, torchvision.utils; torch.compile (triton comes with torch)
+faiss-gpu-cu12==1.14.1.post1
+torch_geometric>=2.5
+
+# optional extras of pyproject.toml: semantic (DINOv2), calid, fid (2.5D FID), dev
+transformers>=4.40
+omegaconf>=2.3
+torch-fidelity>=0.3
+pytest>=8
