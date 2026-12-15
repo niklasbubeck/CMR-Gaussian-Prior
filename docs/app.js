@@ -1,4 +1,4 @@
-// Project page: the race, the rendering-loss weight knob and the results table. All data in site/data.
+// Project page: the race, the rendering-loss weight knob and the results table. All data in docs/data.
 
 // The example exam: one UK Biobank test subject.
 const D = 'data/ukbb/';

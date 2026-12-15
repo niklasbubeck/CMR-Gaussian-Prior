@@ -32,7 +32,7 @@ slurm-*.out
 *.zip
 *.mp4
 *.gif
-!site/data/**/*.mp4
+!docs/data/**/*.mp4
 
 # Tabular output can hold per-participant rows: ignored unless listed here
 *.csv

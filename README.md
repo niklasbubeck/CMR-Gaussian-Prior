@@ -4,6 +4,8 @@ Code for **"From Fitting to Sampling: Fast and Controllable Generative Gaussian 
 MRI"** (Niklas Bubeck\*, Nil Stolt-Ansó\*, Daniel Rueckert; [arXiv:2612.22206](https://arxiv.org/abs/2612.22206),
 under review at MIDL 2027).
 
+Project page: https://niklasbubeck.github.io/CMR-Gaussian-Prior/
+
 Routine cardiac MR acquires thick short-axis (SAX) slices with gaps between them. Instead of fitting a continuous
 representation to every subject, a conditional flow-matching model generates a set of anisotropic 3D Gaussians
 directly from the sparse slices. The set can be rendered at any plane: the acquired slices, withheld slices, long-axis
@@ -43,8 +45,8 @@ slurm/                           job templates
 configs/                         the runs of the paper (experiment_runs.csv), path template, pinned requirements
 assets/results/final/            cohort-level numbers behind the paper's tables and charts (no per-subject values)
 tests/                           data-free checks (pytest) and GPU checks
-site/                            the project page (static; one example exam as rendered images)
-docs/                            data, method-to-code map, how the paper's numbers were produced
+docs/                            the project page (index.html, served by GitHub Pages) and the documentation:
+                                 data, method-to-code map, how the paper's numbers were produced
 ```
 
 ## Setup
