@@ -1,5 +1,11 @@
 # From Fitting to Sampling
 
+
+
+https://github.com/user-attachments/assets/a6fe17d3-33ca-4d6e-9ab5-74ccc97e1c39
+
+
+
 Code for **"From Fitting to Sampling: Fast and Controllable Generative Gaussian Representations for Sparse Cardiac
 MRI"** (Niklas Bubeck\*, Nil Stolt-Ansó\*, Daniel Rueckert; [arXiv:2612.22206](https://arxiv.org/abs/2612.22206),
 under review at MIDL 2027).
