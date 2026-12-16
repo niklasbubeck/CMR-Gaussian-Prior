@@ -38,7 +38,7 @@
    "time": "39 s"
   },
   {
-   "method": "Cohort feature grid",
+   "method": "Cohort-wide decoders",
    "psnr": "17.25",
    "ssim": "0.500",
    "lpips": "0.245",

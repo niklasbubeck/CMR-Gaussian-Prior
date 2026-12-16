@@ -287,7 +287,7 @@ function results() {
     rows.map((r) => `<tr class="${r.method === 'Ours' ? 'ours' : ''}"><td>${r.method}</td>` +
       [['psnr', bp], ['ssim', bs], ['lpips', bl], ['fid', null], ['la_psnr', bla]].map(([k, b]) => `<td class="${r[k] === b ? 'best' : ''}">${r[k] ?? '–'}</td>`).join('') +
       `<td>${r.time}</td></tr>`).join('') + '</tbody>';
-  $('results-note').textContent = 'UK Biobank test set, 100 subjects, every other short-axis slice withheld; long-axis views are never given. Time per subject on one RTX A6000. Best per column in blue.';
+  $('results-note').textContent = 'Test set, 100 subjects, every other short-axis slice withheld; long-axis views are never given. Time per subject on one RTX A6000. Best per column in blue.';
 }
 
 /* ------------------------------------------------------------------- 5. robustness to sparser input: PSNR per level */

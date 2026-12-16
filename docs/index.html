@@ -65,7 +65,7 @@
   <h2 id="h-motiv" class="motiv-title">Motivation</h2>
   <div class="table-scroll"><table class="motiv-table">
     <thead><tr><th scope="col">Method</th><th scope="col">Learns from other hearts</th><th scope="col">Ability to interpolate</th><th scope="col">Ability to extrapolate</th><th scope="col">Continuous: any slice or view</th><th scope="col">Time per subject</th><th scope="col">Control over uncertainty</th></tr></thead>
-    <tbody><tr class=""><th scope="row"><small>Implicit</small><b>Per-subject neural fields</b><span class="ex">SIREN, NISF, meta-learned init.</span></th><td class="part"><span class="sym" aria-label="partly">(&#10003;)</span><span class="why">only the initialisation, if meta-learned</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">smoothness bias of the network</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">unconstrained outside the stack</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">coordinate-based network</span></td><td class="no time"><span class="sym" aria-label="slowest">&#10711;&#10711;&#10711;</span><span class="why">tens of seconds</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">one fit, no samples</span></td></tr><tr class=""><th scope="row"><small>Explicit</small><b>Per-subject Gaussian fitting</b><span class="ex">3D Gaussians with a slice profile</span></th><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">nothing beyond this subject</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">nothing to go on between slices</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">no Gaussians where nothing is observed</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">3D Gaussians</span></td><td class="no time"><span class="sym" aria-label="slow">&#10711;&#10711;</span><span class="why">seconds</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">one fit, no samples</span></td></tr><tr class=""><th scope="row"><small>Densification</small><b>Generative slice interpolation</b><span class="ex">CaLID, DMCVR</span></th><td class="part"><span class="sym" aria-label="partly">(&#10003;)</span><span class="why">only on population of 2D slices</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">generated in-between slices</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">only within the acquired stack</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">a densified stack on a fixed grid, other views resampled</span></td><td class="no time"><span class="sym" aria-label="slow">&#10711;&#10711;</span><span class="why">doubles with every finer level</span></td><td class="part"><span class="sym" aria-label="partly">(&#10003;)</span><span class="why">Only posterior, dependent on generated slices</span></td></tr><tr class="ours"><th scope="row"><small>Generative</small><b>Ours: sampling a representation</b><span class="ex">Flow matching over 3D Gaussians</span></th><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">a prior over 3D hearts</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">sampled from the prior</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">completes anatomy beyond the stack</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">3D Gaussians</span></td><td class="yes time"><span class="sym" aria-label="fast">&#9889;&#xFE0E;</span><span class="why">a fraction of a second</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">Able to prioritize determinism or full posterior</span></td></tr></tbody>
+    <tbody><tr class=""><th scope="row"><small>Implicit</small><b>Per-subject neural fields</b><span class="ex">SIREN, meta-learned init.</span></th><td class="part"><span class="sym" aria-label="partly">(&#10003;)</span><span class="why">only the initialisation, if meta-learned</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">smoothness bias of the network</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">unconstrained outside the stack</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">coordinate-based network</span></td><td class="no time"><span class="sym" aria-label="slowest">&#10711;&#10711;&#10711;</span><span class="why">tens of seconds</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">one fit, no samples</span></td></tr><tr class=""><th scope="row"><small>Explicit</small><b>Per-subject Gaussian fitting</b><span class="ex">3D Gaussians with a slice profile</span></th><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">nothing beyond this subject</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">nothing to go on between slices</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">no Gaussians where nothing is observed</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">3D Gaussians</span></td><td class="no time"><span class="sym" aria-label="slow">&#10711;&#10711;</span><span class="why">seconds</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">one fit, no samples</span></td></tr><tr class=""><th scope="row"><small>Densification</small><b>Generative slice interpolation</b><span class="ex">CaLID, DMCVR</span></th><td class="part"><span class="sym" aria-label="partly">(&#10003;)</span><span class="why">only on population of 2D slices</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">generated in-between slices</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">only within the acquired stack</span></td><td class="no"><span class="sym" aria-label="no">&#10005;</span><span class="why">a densified stack on a fixed grid, other views resampled</span></td><td class="no time"><span class="sym" aria-label="slow">&#10711;&#10711;</span><span class="why">doubles with every finer level</span></td><td class="part"><span class="sym" aria-label="partly">(&#10003;)</span><span class="why">Only posterior, dependent on generated slices</span></td></tr><tr class="ours"><th scope="row"><small>Generative</small><b>Ours: sampling a representation</b><span class="ex">Flow matching over 3D Gaussians</span></th><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">a prior over 3D hearts</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">sampled from the prior</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">completes anatomy beyond the stack</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">3D Gaussians</span></td><td class="yes time"><span class="sym" aria-label="fast">&#9889;&#xFE0E;</span><span class="why">a fraction of a second</span></td><td class="yes"><span class="sym" aria-label="yes">&#10003;</span><span class="why">Able to prioritize determinism or full posterior</span></td></tr></tbody>
   </table></div>
 </section>
 
@@ -81,10 +81,12 @@
       <button type="button" role="radio" aria-checked="true" data-v="1">real time</button>
       <button type="button" role="radio" aria-checked="false" data-v="0.1">10&times; slower</button></div>
   </div>
-  <p class="race-note">Gaussian fitting reproduces the seen slices but leaves interpolation artefacts between them, which the
-    meta-learned SIREN mitigates only slightly. CaLID generates faithful short-axis slices but cannot extrapolate beyond the
-    acquired stack, so its long-axis views stay incomplete. Ours completes the anatomy between and beyond the slices,
-    including the long-axis views it never sees, in a quarter of a second.</p>
+  <p class="race-note"> Our approaching generate 3D volumes orders of magnitude faster than fitting methods.
+    Per-subject methods overfit to the seen slices and leave interpolation artefacts between them.
+    Existing data-driven approaches (eg. meta-learning) mitigates this only slightly.
+    Slice densification methods generate faithful short-axis slices but cannot extrapolate beyond the
+    acquired stack, which produces incomplete long-axis views.
+    Ours method completes the anatomy <u>between</u> and <u>beyond</u> the slices and produces faithful the long-axis views it was never trained on.</p>
 </section>
 
 <section class="hero wrap-wide" aria-labelledby="h-hero">
@@ -101,9 +103,9 @@
 <section class="wrap-wide" aria-labelledby="h-alpha">
   <h2 id="h-alpha">Posterior sample or mean?</h2>
   <p class="lead">
-    A withheld slice has many plausible completions. With a small rendering-loss weight the model draws from them; with a
-    large one its samples contract towards their mean: less variance, lower error, blurrier detail. Move the knob and draw
-    new samples.
+    A withheld slice has many plausible completions. Do we want to model the full distribution, or focus on the average of all possible anatomies? <br>
+    With small rendering-loss weights the model draws samples from a distribution. With a large weight its samples contract towards the population mean:
+    less variance, lower average error, but blurrier detail. <br/><br/>Move the sliders to visualize the effect of the rendering weight and draw new samples.
   </p>
   <div class="alpha-ui">
     <label class="slider wide">
@@ -129,14 +131,14 @@
     </figure>
     <figure class="tile chart-tile">
       <svg id="pd" viewBox="0 0 360 300" role="img" aria-labelledby="pd-title pd-desc"></svg>
-      <figcaption id="pd-title">Perception against distortion <span class="muted">(UK Biobank test set, 100 subjects; lower is better on both axes; grey: other methods, hover for names)</span></figcaption>
+      <figcaption id="pd-title">Perception against distortion <span class="muted">(Test set, 100 subjects. Lower is better on both axes. Grey: other methods, hover for names)</span></figcaption>
       <p id="pd-desc" class="sr-only">Mean LPIPS against mean squared error per voxel of one sample on the withheld slices, for nine values of alpha and six other methods.</p>
     </figure>
   </div>
 </section>
 
 <section class="wrap-wide" aria-labelledby="h-num">
-  <h2 id="h-num">Numbers</h2>
+  <h2 id="h-num">Metrics</h2>
   <div class="table-scroll"><table class="results" id="results"></table></div>
   <p class="note" id="results-note"></p>
 </section>
@@ -161,16 +163,16 @@
     </figure>
   </div>
   <div class="table-scroll"><table class="results" id="sparse-table"></table></div>
-  <p class="note">UK Biobank test set, 100 subjects; ours, DMCVR and CaLID with 10 sampling steps. PSNR in dB, best per column in
-    blue. CaLID keeps the better LPIPS and FID on the withheld short-axis slices at every sparsity; on the long-axis views our
+  <p class="note">Test set, 100 subjects. Ours, DMCVR and CaLID with 10 sampling steps. PSNR in dB, best per column in
+    blue. CaLID keeps the better LPIPS and FID on the withheld short-axis slices at every sparsity. On the long-axis views our
     model is ahead on every metric (the paper's appendix has the full table).</p>
 </section>
 
 <section class="wrap-wide" aria-labelledby="h-repr">
   <h2 id="h-repr">Learned representations</h2>
   <p class="lead">
-    The model is trained to generate Gaussians, not to learn features. Its transformer features nevertheless encode
-    anatomy and information relevant to clinical measurements. All analyses use the final model, conditioned on all
+    The model is only trained to generate Gaussians. However, we find its transformer features encode
+    anatomy and clinically-relevant information on-par with foundation models. All analyses use the final model, conditioned on all
     short-axis slices, at the end of sampling.
   </p>
 
@@ -178,12 +180,12 @@
   <figure class="paper-fig">
     <picture><source srcset="data/paper/features_dark.webp" media="(prefers-color-scheme: dark)"><img src="data/paper/features_light.webp" width="1890" height="1501" loading="lazy" decoding="async"
       alt="PCA feature maps on three short-axis slices and three long-axis views for DINOv2, ViTa, the Gaussian parameters, our model at layers 4, 8 and 12, and the register tokens"></picture>
-    <figcaption>The first three principal components of each representation as colour, on three short-axis slices and three
+    <figcaption><b>Feature map visualizations.</b> <br>
+      The first three principal components of each representation as colour, on three short-axis slices and three
       long-axis views of a validation subject. DINOv2 mainly separates slice positions and views, and ViTa features are
-      largely homogeneous within the body. Our Gaussian tokens are consistent across planes, including long-axis planes
-      the model never sees, and move from coarse spatial organisation (layer&nbsp;4) to tissue boundaries (layer&nbsp;8);
-      in the last layer they are mainly determined by intensity. The register tokens find the heart in short-axis
-      slices but are not consistent across planes.</figcaption>
+      largely homogeneous within the body. However, because our Gaussian tokens exist in world-space, features are consistent across planes by design, including long-axis planes
+      the model never sees. The features move from coarse spatial organisation (layer&nbsp;4) to tissue boundaries (layer&nbsp;8).
+      In the last layer they are mainly determined by intensity. The register tokens appear to focus on regions of the space, producing different features for basal and apical regions.</figcaption>
   </figure>
 
   <h3>Attention goes from global to local</h3>
@@ -191,7 +193,8 @@
     <div class="attn-bar"><span class="attn-query">Query</span><span class="attn-picks" role="group" aria-label="The three queries of the paper"></span></div>
     <div class="attn-grid"></div>
     <div class="attn-legend"></div>
-    <figcaption>Click any Gaussian to make it the query (red star). In each layer, the outlined Gaussians hold half of its
+    <figcaption><b>Attention of the Gaussian tokens.</b> <br>
+      Click any Gaussian to make it the query (red star). In each layer, the outlined Gaussians hold half of its
       attention among the Gaussian tokens (the larger the marker, the more attention), with their median distance from
       the query below. All 1,024 Gaussian centres of one test subject, seen along the long axis and coloured by tissue;
       final model, all short-axis slices given, clean Gaussians at the end of sampling, attention averaged over heads.
@@ -203,12 +206,11 @@
   <figure class="paper-fig">
     <picture><source srcset="data/paper/downstream_dark.webp" media="(prefers-color-scheme: dark)"><img src="data/paper/downstream_light.webp" width="2385" height="1031" loading="lazy" decoding="async"
       alt="Linear probes on frozen subject features: regression R squared and classification AUC per target for the Gaussian parameter statistics, DINOv2, ViTa and our Gaussian and register tokens"></picture>
-    <figcaption>Linear probes on frozen subject-level features: (a) regression R&sup2;, (b) classification AUC, with identical
-      5-fold splits of 3,182 UK Biobank subjects; targets that need the end-systolic frame, which our model never
-      receives, are left out. Our mean-pooled Gaussian tokens closely match ViTa on end-diastolic cardiac measures and
-      body size, and both clearly outperform DINOv2. The register tokens exceed ViTa on LVEDV and LV mass but are weaker
-      on body size and age. ViTa is better on age, systolic blood pressure and pulse. The statistics of the Gaussian
-      parameters alone reach only 0.47 to 0.53 on cardiac measures.</figcaption>
+    <figcaption><b>Linear probes on frozen subject-level features.</b> <br>
+      (a) regression R&sup2;, (b) classification AUC, with identical
+      5-fold splits of 3,182 subjects. Targets that need the end-systolic frame, which our model never
+      receives, are left out.
+      Our mean-pooled Gaussian tokens closely match ViTa (a CMR foundation model) and outperform non-expert model.</figcaption>
   </figure>
 </section>
 
@@ -224,10 +226,6 @@
 }</pre>
     <button class="btn small" id="copy-bib" type="button">Copy</button>
   </div>
-  <p class="credits">
-    This research has been conducted using the UK Biobank Resource under application number
-    87802; the example exam on this page is one UK Biobank participant from our test split.
-  </p>
 </section>
 
 <footer class="wrap-wide foot">
