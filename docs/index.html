@@ -182,8 +182,8 @@
   <figure class="paper-fig feat">
     <div class="feat-scroll"><div class="feat-grid" style="grid-template-columns: 8.5rem 1.000fr 1.000fr 1.000fr .5rem 1.412fr 1.055fr 0.802fr">
       <span class="feat-corner"></span>
-      <div class="feat-group" style="grid-column: 2 / span 3">Short-axis slices <small>given to the model</small></div>
-      <div class="feat-group" style="grid-column: 6 / span 3">Long-axis views <small>never given</small></div>
+      <div class="feat-group" style="grid-column: 2 / span 3">Short-axis slices <small>given to every model</small></div>
+      <div class="feat-group" style="grid-column: 6 / span 3">Long-axis views <small>never given to our model</small></div>
       <span class="feat-corner" style="grid-column: 1"></span>
       <div class="feat-col">Base</div>
       <div class="feat-col">Middle</div>
@@ -191,14 +191,29 @@
       <div class="feat-col" style="grid-column: 6">2CH</div>
       <div class="feat-col">3CH</div>
       <div class="feat-col">4CH</div>
-      <div class="feat-row"><b>Gaussian tokens</b><small>after layer 4</small></div>
+      <div class="feat-row"><b>DINOv2</b><small>each image on its own</small></div>
+      <img src="data/features/dinov2_base.webp" width="444" height="444" loading="lazy" decoding="async" alt="DINOv2 (each image on its own), first three principal components as colour, Base short-axis slice">
+      <img src="data/features/dinov2_middle.webp" width="444" height="444" loading="lazy" decoding="async" alt="DINOv2 (each image on its own), first three principal components as colour, Middle short-axis slice">
+      <img src="data/features/dinov2_apex.webp" width="444" height="444" loading="lazy" decoding="async" alt="DINOv2 (each image on its own), first three principal components as colour, Apex short-axis slice">
+      <img src="data/features/dinov2_2ch.webp" width="480" height="340" loading="lazy" decoding="async" style="grid-column: 6" alt="DINOv2 (each image on its own), first three principal components as colour, 2CH long-axis view">
+      <img src="data/features/dinov2_3ch.webp" width="464" height="440" loading="lazy" decoding="async" alt="DINOv2 (each image on its own), first three principal components as colour, 3CH long-axis view">
+      <img src="data/features/dinov2_4ch.webp" width="388" height="484" loading="lazy" decoding="async" alt="DINOv2 (each image on its own), first three principal components as colour, 4CH long-axis view">
+      <div class="feat-row"><b>ViTa</b><small>short- and long-axis input</small></div>
+      <img src="data/features/vita_base.webp" width="444" height="444" loading="lazy" decoding="async" alt="ViTa (short- and long-axis input), first three principal components as colour, Base short-axis slice">
+      <img src="data/features/vita_middle.webp" width="444" height="444" loading="lazy" decoding="async" alt="ViTa (short- and long-axis input), first three principal components as colour, Middle short-axis slice">
+      <img src="data/features/vita_apex.webp" width="444" height="444" loading="lazy" decoding="async" alt="ViTa (short- and long-axis input), first three principal components as colour, Apex short-axis slice">
+      <img src="data/features/vita_2ch.webp" width="480" height="340" loading="lazy" decoding="async" style="grid-column: 6" alt="ViTa (short- and long-axis input), first three principal components as colour, 2CH long-axis view">
+      <img src="data/features/vita_3ch.webp" width="464" height="440" loading="lazy" decoding="async" alt="ViTa (short- and long-axis input), first three principal components as colour, 3CH long-axis view">
+      <img src="data/features/vita_4ch.webp" width="388" height="484" loading="lazy" decoding="async" alt="ViTa (short- and long-axis input), first three principal components as colour, 4CH long-axis view">
+      <span class="feat-sep" style="grid-column: 1 / -1; height: .2rem" aria-hidden="true"></span>
+      <div class="feat-row"><b>Gaussian tokens</b><small>ours, after layer 4</small></div>
       <img src="data/features/ours4_base.webp" width="444" height="444" loading="lazy" decoding="async" alt="Gaussian tokens (after layer 4), first three principal components as colour, Base short-axis slice">
       <img src="data/features/ours4_middle.webp" width="444" height="444" loading="lazy" decoding="async" alt="Gaussian tokens (after layer 4), first three principal components as colour, Middle short-axis slice">
       <img src="data/features/ours4_apex.webp" width="444" height="444" loading="lazy" decoding="async" alt="Gaussian tokens (after layer 4), first three principal components as colour, Apex short-axis slice">
       <img src="data/features/ours4_2ch.webp" width="480" height="340" loading="lazy" decoding="async" style="grid-column: 6" alt="Gaussian tokens (after layer 4), first three principal components as colour, 2CH long-axis view">
       <img src="data/features/ours4_3ch.webp" width="464" height="440" loading="lazy" decoding="async" alt="Gaussian tokens (after layer 4), first three principal components as colour, 3CH long-axis view">
       <img src="data/features/ours4_4ch.webp" width="388" height="484" loading="lazy" decoding="async" alt="Gaussian tokens (after layer 4), first three principal components as colour, 4CH long-axis view">
-      <div class="feat-row"><b>Register tokens</b><small>attention in layer 8</small></div>
+      <div class="feat-row"><b>Register tokens</b><small>ours, attention in layer 8</small></div>
       <img src="data/features/reg8_base.webp" width="444" height="444" loading="lazy" decoding="async" alt="Register tokens (attention in layer 8), first three principal components as colour, Base short-axis slice">
       <img src="data/features/reg8_middle.webp" width="444" height="444" loading="lazy" decoding="async" alt="Register tokens (attention in layer 8), first three principal components as colour, Middle short-axis slice">
       <img src="data/features/reg8_apex.webp" width="444" height="444" loading="lazy" decoding="async" alt="Register tokens (attention in layer 8), first three principal components as colour, Apex short-axis slice">
@@ -208,11 +223,13 @@
     </div></div>
     <figcaption><b>Feature map visualizations.</b> <br>
       The first three principal components of each representation as colour, on three short-axis slices and the three
-      long-axis views of a test subject; brightness is the MR image on the short-axis slices and the rendered Gaussians on
-      the long-axis planes. Because our Gaussian tokens exist in world-space, features are consistent across planes by
-      design, including long-axis planes the model never sees; after layer&nbsp;4 they organise the heart coarsely in
-      space. The register tokens (each Gaussian described by the attention it receives from the registers in
-      layer&nbsp;8) appear to focus on regions of the space, producing different features for basal and apical regions.</figcaption>
+      long-axis views of a test subject. DINOv2 and ViTa are given the long-axis images themselves; our model never sees
+      them (brightness: the MR image, or the rendered Gaussians on our long-axis planes). DINOv2 mainly separates slice
+      positions and views, and ViTa features are largely homogeneous within the body. However, because our Gaussian tokens
+      exist in world-space, features are consistent across planes by design, including long-axis planes the model never
+      sees; after layer&nbsp;4 they organise the heart coarsely in space. The register tokens (each Gaussian described by
+      the attention it receives from the registers in layer&nbsp;8) appear to focus on regions of the space, producing
+      different features for basal and apical regions.</figcaption>
   </figure>
   <figure class="paper-fig f3d-fig">
     <div class="f3d" id="f3d"></div>
