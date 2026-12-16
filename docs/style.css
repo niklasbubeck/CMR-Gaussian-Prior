@@ -264,3 +264,13 @@ h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); line-height: 1.08; margin: 0; font-w
 .mainfig-figure figcaption { margin: .8rem auto 0; max-width: 95ch; text-align: center; font: .95rem/1.55 var(--sans); color: var(--text); }
 .mainfig-figure figcaption b { color: var(--ink); }
 
+/* feature maps: Gaussian tokens (layer 4) and register tokens (layer 8) as rows, the six planes as columns; the column
+   widths follow each plane's aspect ratio so that all tiles of a row have the same height */
+.feat-scroll { overflow-x: auto; }
+.feat-grid { display: grid; gap: .45rem; align-items: center; min-width: 640px; }
+.feat-grid img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.feat-group { align-self: end; text-align: center; font: 600 .9rem/1.3 var(--sans); color: var(--ink); padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+.feat-group small { display: block; font-weight: 400; font-size: .78rem; color: var(--text); }
+.feat-col { text-align: center; font: 600 .8rem/1.2 var(--sans); color: var(--text); letter-spacing: .02em; }
+.feat-row { font: .82rem/1.3 var(--sans); color: var(--text); padding-right: .4rem; }
+.feat-row b { display: block; font-weight: 600; font-size: .9rem; color: var(--ink); }

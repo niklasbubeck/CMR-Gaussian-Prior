@@ -8,7 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-<link rel="stylesheet" href="style.css?v=20261216">
+<link rel="stylesheet" href="style.css?v=20261216b">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
 </head>
 <body>
 <header class="masthead wrap">
@@ -177,15 +179,49 @@
   </p>
 
   <h3>Features follow the anatomy across planes</h3>
-  <figure class="paper-fig">
-    <picture><source srcset="data/paper/features_dark.webp" media="(prefers-color-scheme: dark)"><img src="data/paper/features_light.webp" width="1890" height="1501" loading="lazy" decoding="async"
-      alt="PCA feature maps on three short-axis slices and three long-axis views for DINOv2, ViTa, the Gaussian parameters, our model at layers 4, 8 and 12, and the register tokens"></picture>
+  <figure class="paper-fig feat">
+    <div class="feat-scroll"><div class="feat-grid" style="grid-template-columns: 8.5rem 1.000fr 1.000fr 1.000fr .5rem 1.412fr 1.055fr 0.802fr">
+      <span class="feat-corner"></span>
+      <div class="feat-group" style="grid-column: 2 / span 3">Short-axis slices <small>given to the model</small></div>
+      <div class="feat-group" style="grid-column: 6 / span 3">Long-axis views <small>never given</small></div>
+      <span class="feat-corner" style="grid-column: 1"></span>
+      <div class="feat-col">Base</div>
+      <div class="feat-col">Middle</div>
+      <div class="feat-col">Apex</div>
+      <div class="feat-col" style="grid-column: 6">2CH</div>
+      <div class="feat-col">3CH</div>
+      <div class="feat-col">4CH</div>
+      <div class="feat-row"><b>Gaussian tokens</b><small>after layer 4</small></div>
+      <img src="data/features/ours4_base.webp" width="444" height="444" loading="lazy" decoding="async" alt="Gaussian tokens (after layer 4), first three principal components as colour, Base short-axis slice">
+      <img src="data/features/ours4_middle.webp" width="444" height="444" loading="lazy" decoding="async" alt="Gaussian tokens (after layer 4), first three principal components as colour, Middle short-axis slice">
+      <img src="data/features/ours4_apex.webp" width="444" height="444" loading="lazy" decoding="async" alt="Gaussian tokens (after layer 4), first three principal components as colour, Apex short-axis slice">
+      <img src="data/features/ours4_2ch.webp" width="480" height="340" loading="lazy" decoding="async" style="grid-column: 6" alt="Gaussian tokens (after layer 4), first three principal components as colour, 2CH long-axis view">
+      <img src="data/features/ours4_3ch.webp" width="464" height="440" loading="lazy" decoding="async" alt="Gaussian tokens (after layer 4), first three principal components as colour, 3CH long-axis view">
+      <img src="data/features/ours4_4ch.webp" width="388" height="484" loading="lazy" decoding="async" alt="Gaussian tokens (after layer 4), first three principal components as colour, 4CH long-axis view">
+      <div class="feat-row"><b>Register tokens</b><small>attention in layer 8</small></div>
+      <img src="data/features/reg8_base.webp" width="444" height="444" loading="lazy" decoding="async" alt="Register tokens (attention in layer 8), first three principal components as colour, Base short-axis slice">
+      <img src="data/features/reg8_middle.webp" width="444" height="444" loading="lazy" decoding="async" alt="Register tokens (attention in layer 8), first three principal components as colour, Middle short-axis slice">
+      <img src="data/features/reg8_apex.webp" width="444" height="444" loading="lazy" decoding="async" alt="Register tokens (attention in layer 8), first three principal components as colour, Apex short-axis slice">
+      <img src="data/features/reg8_2ch.webp" width="480" height="340" loading="lazy" decoding="async" style="grid-column: 6" alt="Register tokens (attention in layer 8), first three principal components as colour, 2CH long-axis view">
+      <img src="data/features/reg8_3ch.webp" width="464" height="440" loading="lazy" decoding="async" alt="Register tokens (attention in layer 8), first three principal components as colour, 3CH long-axis view">
+      <img src="data/features/reg8_4ch.webp" width="388" height="484" loading="lazy" decoding="async" alt="Register tokens (attention in layer 8), first three principal components as colour, 4CH long-axis view">
+    </div></div>
     <figcaption><b>Feature map visualizations.</b> <br>
-      The first three principal components of each representation as colour, on three short-axis slices and three
-      long-axis views of a validation subject. DINOv2 mainly separates slice positions and views, and ViTa features are
-      largely homogeneous within the body. However, because our Gaussian tokens exist in world-space, features are consistent across planes by design, including long-axis planes
-      the model never sees. The features move from coarse spatial organisation (layer&nbsp;4) to tissue boundaries (layer&nbsp;8).
-      In the last layer they are mainly determined by intensity. The register tokens appear to focus on regions of the space, producing different features for basal and apical regions.</figcaption>
+      The first three principal components of each representation as colour, on three short-axis slices and the three
+      long-axis views of a test subject; brightness is the MR image on the short-axis slices and the rendered Gaussians on
+      the long-axis planes. Because our Gaussian tokens exist in world-space, features are consistent across planes by
+      design, including long-axis planes the model never sees; after layer&nbsp;4 they organise the heart coarsely in
+      space. The register tokens (each Gaussian described by the attention it receives from the registers in
+      layer&nbsp;8) appear to focus on regions of the space, producing different features for basal and apical regions.</figcaption>
+  </figure>
+  <figure class="paper-fig f3d-fig">
+    <div class="f3d" id="f3d"></div>
+    <figcaption><b>Move the heart through the slice.</b> <br>
+      Turn the heart and move it through the slice; the buttons put it back into the figure&rsquo;s planes.
+      The map on the slice is computed in your browser from all 1,024 Gaussians with the model&rsquo;s own forward model
+      (each pixel the normalised mixture of its 32 nearest Gaussians, with an 8&nbsp;mm slice profile), in the colours of
+      the figure above; brightness is the rendered intensity. The 3D view shows the Gaussians of the blood pools and the
+      myocardium (selected by a segmentation, for display only) as one-standard-deviation ellipsoids.</figcaption>
   </figure>
 
   <h3>What do Gaussian tokens attend to at each layer?</h3>
@@ -233,5 +269,6 @@
 
 <script type="module" src="app.js?v=20261216"></script>
 <script type="module" src="attention.js?v=20261216"></script>
+<script type="module" src="features3d.js?v=20261216b"></script>
 </body>
 </html>
