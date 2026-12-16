@@ -231,6 +231,7 @@ h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); line-height: 1.08; margin: 0; font-w
 .motiv-table td.yes .sym { color: var(--accent); }
 .motiv-table td.no .sym { color: #B4484F; }
 .motiv-table td.part .sym { color: var(--grey-mark); }
+.motiv-table td.time .sym { letter-spacing: .12em; font-family: "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans", var(--sans); }
 .motiv-table tr.ours th, .motiv-table tr.ours td { background: var(--accent-soft); }
 .motiv-table tr.ours th b, .motiv-table tr.ours th small { color: var(--accent); }
 
