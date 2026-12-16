@@ -95,9 +95,9 @@
     <video id="sampling-video" src="data/ukbb/sampling.mp4" poster="data/ukbb/sampling.jpg" autoplay muted loop playsinline
       preload="auto" aria-label="Video: the Gaussians of the heart along the sampling path, coloured by tissue, next to their renders on a withheld short-axis slice and the three long-axis views, then one turn around the result"></video>
   </div>
-  <p class="race-note">One sampling path of ten flow-matching steps. Left: the Gaussians whose final centre lies in the LV
-    blood pool, the myocardium or the RV blood pool, coloured by that tissue over the whole path (the model does not use labels).
-    Right: all 1,024 Gaussians rendered on a withheld slices, none of them given to the model.</p>
+  <p class="race-note">One sampling path of ten flow-matching steps. <u>Left:</u> Visualization of 3D Gaussians whose final centre lies in the LV
+    blood pool, the myocardium or the RV blood pool, coloured via segmentation labels (the model does not use labels).
+    <u>Right:</u> all 1,024 Gaussians rendered on a withheld slices, none of them given to the model.</p>
 </section>
 
 <section class="wrap-wide" aria-labelledby="h-alpha">
