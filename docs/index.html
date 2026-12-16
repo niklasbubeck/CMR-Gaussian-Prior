@@ -188,18 +188,17 @@
       In the last layer they are mainly determined by intensity. The register tokens appear to focus on regions of the space, producing different features for basal and apical regions.</figcaption>
   </figure>
 
-  <h3>Attention goes from global to local</h3>
+  <h3>What do Gaussian tokens attend to at each layer?</h3>
   <figure class="paper-fig attn" id="attn">
     <div class="attn-bar"><span class="attn-query">Query</span><span class="attn-picks" role="group" aria-label="The three queries of the paper"></span></div>
     <div class="attn-grid"></div>
     <div class="attn-legend"></div>
-    <figcaption><b>Attention of the Gaussian tokens.</b> <br>
-      Click any Gaussian to make it the query (red star). In each layer, the outlined Gaussians hold half of its
-      attention among the Gaussian tokens (the larger the marker, the more attention), with their median distance from
-      the query below. All 1,024 Gaussian centres of one test subject, seen along the long axis and coloured by tissue;
-      final model, all short-axis slices given, clean Gaussians at the end of sampling, attention averaged over heads.
+    <figcaption><b>Click on any Gaussian to visualize its attention.</b> <br>
+      In each layer, the query Gaussian (start) and the Gaussians holding half of its attention among all tokens (the larger the marker, the more attention).
+      Median distance from query shown below each figure.
+      All 1,024 Gaussian centres of one test subject coloured by tissue. Attention averaged over heads.
       The attention is spread wide in the early layers, very local in the middle ones and widens again in the last
-      layers. Tissue labels come from a segmentation and are used for display only; the model has none.</figcaption>
+      layers. Tissue labels come from a segmentation map only used for this analysis.</figcaption>
   </figure>
 
   <h3>Frozen features predict cardiac measurements</h3>
