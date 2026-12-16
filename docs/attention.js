@@ -1,6 +1,25 @@
 // Interactive attention panel (the paper's appendix panel (d) with any Gaussian as the query). Data:
 // data/attention/attention.{json,bin} from scripts/site/attention_export.py: final model, one test subject, all SAX
 // slices given, clean Gaussians (t = 1); per layer and query the Gaussians that hold half of the attention.
+// The panel's own styles travel with the script (a cached style.css can never leave it unstyled). One row of five
+// layers at every width; on narrow screens the row scrolls sideways.
+const STYLE = `
+.attn-bar { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; justify-content: space-between; margin-bottom: .7rem; }
+.attn-query { font: 600 .95rem/1.3 var(--sans, system-ui, sans-serif); color: var(--ink); }
+.attn-picks { display: flex; gap: .4rem; flex-wrap: wrap; }
+.attn-grid { display: grid; grid-template-columns: repeat(5, minmax(128px, 1fr)); gap: .7rem; overflow-x: auto; padding-bottom: .2rem; }
+.attn-panel { margin: 0; text-align: center; min-width: 0; }
+.attn-panel canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 8px; touch-action: manipulation; }
+.attn-layer { display: block; font: 600 .85rem/1.3 var(--sans, system-ui, sans-serif); color: var(--ink); margin-bottom: .3rem; }
+.attn-med { display: block; margin-top: .3rem; font: .8rem/1.3 var(--sans, system-ui, sans-serif); color: var(--text); font-variant-numeric: tabular-nums; }
+.attn-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; justify-content: center; margin-top: .8rem; font: .8rem/1.3 var(--sans, system-ui, sans-serif); color: var(--text); }
+.attn-legend i { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .35rem; vertical-align: -.05rem; }
+.attn-legend i.ring { background: transparent; border: 1.5px solid var(--ink); }
+.attn-legend .star { color: #E3141C; margin-right: .3rem; }
+`;
+if (!document.getElementById('attn-style')) {
+  const s = document.createElement('style'); s.id = 'attn-style'; s.textContent = STYLE; document.head.appendChild(s);
+}
 const host = document.getElementById('attn');
 if (host) init().catch((e) => { host.querySelector('.attn-grid').textContent = `Attention data unavailable (${e.message || e}).`; });
 
