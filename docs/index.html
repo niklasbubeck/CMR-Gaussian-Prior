@@ -187,18 +187,16 @@
   </figure>
 
   <h3>Attention goes from global to local</h3>
-  <figure class="paper-fig">
-    <picture><source srcset="data/paper/attention_dark.webp" media="(prefers-color-scheme: dark)"><img src="data/paper/attention_light.webp" width="2332" height="563" loading="lazy" decoding="async"
-      alt="Three charts per transformer layer: mean attention distance between Gaussians, share of attention on the same tissue class, and share of the attention to slice tokens that goes to the nearest input slice"></picture>
-    <picture><source srcset="data/paper/attention_queries_dark.webp" media="(prefers-color-scheme: dark)"><img src="data/paper/attention_queries_light.webp" width="2394" height="1261" loading="lazy" decoding="async"
-      alt="For three query Gaussians in the left-ventricular myocardium, the left-ventricular blood pool and the right-ventricular blood pool: the Gaussians that hold half of the attention in five layers, and the attention by distance and by tissue"></picture>
-    <figcaption>Attention of the Gaussian tokens. Top, per layer, over 50 validation subjects: (a) the mean distance of the
-      attention between Gaussians, (b) its share on the same tissue class, (c) the share of the attention to slice tokens
-      that goes to the nearest input slice. Bottom: for three query Gaussians of one subject, the Gaussians that hold
-      half of the attention in five layers. The attention distance falls sharply in the first layers and widens again
-      in the last two, which comes with the Hungarian noise pairing. Attention stays largely within a tissue class,
-      mostly as a consequence of this locality. Tissue labels come from a segmentation and are used for this analysis
-      only; the model has none.</figcaption>
+  <figure class="paper-fig attn" id="attn">
+    <div class="attn-bar"><span class="attn-query">Query</span><span class="attn-picks" role="group" aria-label="The three queries of the paper"></span></div>
+    <div class="attn-grid"></div>
+    <div class="attn-legend"></div>
+    <figcaption>Click any Gaussian to make it the query (red star). In each layer, the outlined Gaussians hold half of its
+      attention among the Gaussian tokens (the larger the marker, the more attention), with their median distance from
+      the query below. All 1,024 Gaussian centres of one test subject, seen along the long axis and coloured by tissue;
+      final model, all short-axis slices given, clean Gaussians at the end of sampling, attention averaged over heads.
+      The attention is spread wide in the early layers, very local in the middle ones and widens again in the last
+      layers. Tissue labels come from a segmentation and are used for display only; the model has none.</figcaption>
   </figure>
 
   <h3>Frozen features predict cardiac measurements</h3>
@@ -237,5 +235,6 @@
 </footer>
 
 <script type="module" src="app.js"></script>
+<script type="module" src="attention.js"></script>
 </body>
 </html>

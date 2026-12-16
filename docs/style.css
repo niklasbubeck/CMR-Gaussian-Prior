@@ -263,3 +263,19 @@ h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); line-height: 1.08; margin: 0; font-w
 .mainfig-figure img { display: block; width: 100%; height: auto; }          /* transparent, light / dark variants */
 .mainfig-figure figcaption { margin: .8rem auto 0; max-width: 95ch; text-align: center; font: .95rem/1.55 var(--sans); color: var(--text); }
 .mainfig-figure figcaption b { color: var(--ink); }
+
+/* interactive attention panel: the paper's panel (d), any Gaussian as the query (attention.js) */
+.attn-bar { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; justify-content: space-between; margin-bottom: .7rem; }
+.attn-query { font: 600 .95rem/1.3 var(--sans); color: var(--ink); }
+.attn-picks { display: flex; gap: .4rem; flex-wrap: wrap; }
+.attn-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .7rem; }
+.attn-panel { margin: 0; text-align: center; min-width: 0; }
+.attn-panel canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 8px; touch-action: manipulation; }
+.attn-layer { font: 600 .85rem/1.3 var(--sans); color: var(--ink); margin-bottom: .3rem; }
+.attn-med { display: block; margin-top: .3rem; font: .8rem/1.3 var(--sans); color: var(--text); font-variant-numeric: tabular-nums; }
+.attn-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; justify-content: center; margin-top: .8rem; font: .8rem/1.3 var(--sans); color: var(--text); }
+.attn-legend i { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .35rem; vertical-align: -.05rem; }
+.attn-legend i.ring { background: transparent; border: 1.5px solid var(--ink); }
+.attn-legend .star { color: #E3141C; margin-right: .3rem; }
+@media (max-width: 860px) { .attn-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .attn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
